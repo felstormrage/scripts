@@ -48,7 +48,13 @@ fi
 
 # Atomically replace authorized_keys
 chmod 600 "$TMP_FILE"
-mv -f "$TMP_FILE" "$AUTH_KEYS"
+# Write through symlinks (e.g., Proxmox VE's /etc/pve/priv/authorized_keys)
+if [ -L "$AUTH_KEYS" ]; then
+    cat "$TMP_FILE" > "$AUTH_KEYS"
+else
+    chmod 600 "$TMP_FILE"
+    mv -f "$TMP_FILE" "$AUTH_KEYS"
+fi
 EOF
 
 chmod +x "$SYNC_SCRIPT"
