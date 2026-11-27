@@ -9,7 +9,7 @@ Automatically syncs `~/.ssh/authorized_keys` with [github.com/felstormrage.keys]
 ### Quick Install
 
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/felstormrage/scripts/main/install-ssh-sync.sh](https://raw.githubusercontent.com/felstormrage/scripts/main/install-ssh-sync.sh) | bash
+curl -fsSL https://raw.githubusercontent.com/felstormrage/scripts/main/install-ssh-sync.sh | bash
 ```
 
 ### What It Does
